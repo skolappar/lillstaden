@@ -1,6 +1,5 @@
 .git
 Dockerfile
 *.md
-probe.html
-screener.html
-test.html
+verify.cjs
+ljud/lines.json

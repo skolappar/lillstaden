@@ -1,95 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Lilla Staden — Kotten leker i staden</title>
-<meta name="description" content="Lek-spel för iPad och surfplatta (4–6 år): femton platser i Lilla Staden — hemmet med hyllan, tandläkaren, frisören, doktorn, skolan, fritids, djurkliniken, bageriet, bussen, biblioteket, pizzerian, parken, brandstationen, sagohörnan och räkna med Kotten. Samla saker, lyssna på sagor och ta kort.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lilla Staden — Kotten leker i staden">
-<meta property="og:description" content="Lek-spel för iPad och surfplatta (4–6 år): femton platser i Lilla Staden — hemmet med hyllan, tandläkaren, frisören, doktorn, skolan, fritids, djurkliniken, bageriet, bussen, biblioteket, pizzerian, parken, brandstationen, sagohörnan och räkna med Kotten. Samla saker, lyssna på sagor och ta kort.">
-<meta property="og:image" content="https://lillstaden.shipholm.dev/delningsbild.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="sv_SE">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Staden">
-<meta name="application-name" content="Staden">
-<meta name="theme-color" content="#fdf3e7">
-<meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="icon-180.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<style>
-  html, body { margin:0; padding:0; overflow:hidden; position:fixed; inset:0;
-    background:#f7e8d8; overscroll-behavior:none; touch-action:none;
-    -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
-  canvas { display:block; touch-action:none; }
-
-  .rostkredit { position:fixed; right:8px; bottom:6px; max-width:44vw; font:11px/1.35 "Trebuchet MS",Verdana,sans-serif;
-    color:#4a3f39; opacity:.55; text-align:right; z-index:40; }
-  .rostkredit a { color:inherit; }
-  /* röstkrediten är finstilt: den tar inga tryck från spelet och står till vänster om Lgr22-märket */
-  .rostkredit { right:84px; pointer-events:none; } .rostkredit a { pointer-events:auto; }
-  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:52vw; } }
-</style>
-<script src="https://www.skolappar.org/kotten.js" defer></script>
-<script src="p5.min.js"></script>
-<script>p5.disableFriendlyErrors = true;</script>
-<style>
-/* Lgr22-märket: litet, diskret, alltid samma i alla spel */
-.lgr22{position:fixed;right:10px;bottom:10px;z-index:40;display:flex;align-items:center;
-  gap:5px;padding:4px 9px 4px 7px;border-radius:12px;background:rgba(255,250,243,.78);
-  border:1px solid rgba(74,63,57,.18);color:#6b5d54;font:600 11px/1 "Trebuchet MS",system-ui,sans-serif;
-  letter-spacing:.4px;text-decoration:none;opacity:.72;-webkit-tap-highlight-color:transparent;
-  transition:opacity .15s ease}
-.lgr22:hover,.lgr22:focus{opacity:1}
-.lgr22 svg{width:12px;height:12px;display:block}
-@media (max-width:520px){.lgr22{font-size:10px;padding:3px 8px 3px 6px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kottens karta</title>
+  <meta name="description" content="Läs kartan över Lillstaden med Kotten: hitta husen på bilderna, gå på vägarna, använd norr, söder, öster och väster – och kom ihåg kartan. För förskoleklass till åk 3.">
+  <link rel="canonical" href="https://lillstaden.skolappar.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kottens karta">
+  <meta property="og:description" content="Hitta husen, gå på vägarna och använd väderstrecken på kartan över Lillstaden. För förskoleklass till åk 3.">
+  <meta property="og:url" content="https://lillstaden.skolappar.org/">
+  <meta property="og:image" content="https://lillstaden.skolappar.org/og.png">
+  <meta property="og:locale" content="sv_SE">
+  <meta name="theme-color" content="#F3F0E6">
+  <meta name="skolappar:version" content="2">
+  <meta name="skolappar:updated" content="2026-12-12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
 </head>
 <body>
-<script src="kotten.js"></script>
-<script src="engine.js"></script>
-<script src="delad.js"></script>
-<script src="scen-tand.js"></script>
-<script src="scen-frisor.js"></script>
-<script src="scen-doktor.js"></script>
-<script src="scen-skola.js"></script>
-<script src="scen-fritids.js"></script>
-<script src="scen-djur.js"></script>
-<script src="scen-bageri.js"></script>
-<script src="scen-buss.js"></script>
-<script src="scen-bibliotek.js"></script>
-<script src="scen-pizzeria.js"></script>
-<script src="scen-park.js"></script>
-<script src="scen-brand.js"></script>
-<script src="scen-bondgard.js"></script>
-<script src="scen-fiske.js"></script>
-<script src="lista.js"></script>
-<script src="sagor-data.js"></script>
-<script src="sagor-p3.js"></script>
-<script src="sagor-p4.js"></script>
-<script src="sagor-p5.js"></script>
-<script src="sagor-ui.js"></script>
-<script src="rakna.js"></script>
-<script src="varv.js"></script>
 
-<!-- Lgr22: diskret länk till lärarsidan -->
-<a class="lgr22" href="larare.html" title="Lärarsida: vad spelet tränar och koppling till Lgr22" aria-label="Lärarsida med koppling till Lgr22">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>
-  </svg>
-  Lgr22
-</a>
+<!-- Start: for the child at the top, for the adult folded at the bottom -->
+<section class="skarm" id="start">
+  <div class="topp"><span class="fyll"></span>
+    <button class="rund" id="ljud1" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+  </div>
+  <div class="in mitt">
+    <img class="start-kotten" src="kotten/hej.svg" alt="Kotten vinkar" width="120" height="120">
+    <h1>Kottens karta</h1>
+    <p class="ingress">Hitta i Lillstaden – läs kartan och gå på vägarna med Kotten!</p>
+    <button class="stor" id="spela" type="button">Spela</button>
+    <div class="nivaer" id="nivaer" aria-label="Välj nivå"></div>
+    <p class="for">Förskoleklass–åk 3, geografi. En runda tar ungefär fem minuter.</p>
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p><b>Lgr22, geografi åk 1–3:</b> ”Jordgloben, analoga och digitala kartor samt storleksrelationer och väderstreck.” (GE.1-3.4.2) och ”Mentala kartor, till exempel över närområdet, skolvägar eller andra platser som är betydelsefulla för eleven.” (GE.1-3.4.3)</p>
+      <p><b>Vad appen tränar:</b> att läsa en enkel karta ovanifrån. Nivå 1: hitta platser med hjälp av kartans bilder. Nivå 2: gå från ett ställe till ett annat på vägarna. Nivå 3: norr, söder, öster och väster – vad ligger norr om parken? Nivå 4: titta på kartan, och sätt sedan tillbaka husen som försvann – en karta i huvudet.</p>
+      <p><b>Hur den fungerar:</b> Lillstaden är samma stad i alla nivåer, så barnet lär känna den som ett närområde. Ett fel kostar ingenting: Kotten säger vad barnet tryckte på och ger en ledtråd (”Bageriet ligger öster om parken.”). Det som var svårt kommer tillbaka i slutet av rundan. Allt Kotten säger står också i text, så appen fungerar med ljudet avstängt. Nivån sparas bara på den här enheten.</p>
+      <p><b>Bilder:</b> ritade för appen med Shipholms bildverktyg. Kotten är Skolappars figur.</p>
+      <p><b>Röst:</b> OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+      <p>Inga konton, ingen reklam, inga uppgifter om barn.</p>
+      <p><a href="https://www.skolappar.org/app/lillstaden">Mer om appen på Skolappar</a></p>
+    </details>
+    <p class="fot" id="version"></p>
+    <p class="fot">Röst: OmniVoice · CC BY-NC</p>
+  </div>
+</section>
 
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-<p class="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice · CC BY-NC</a> · <a href="https://www.skolappar.org/app/lillstaden">Skolappar</a></p>
+<!-- The map -->
+<section class="skarm" id="spel" hidden>
+  <div class="topp">
+    <p class="niva-namn" id="niva-namn"></p>
+    <span class="fyll"></span>
+    <div class="prickar" id="prickar" role="progressbar" aria-label="Uppgifter i rundan" aria-valuemin="0"></div>
+    <button class="rund" id="ljud2" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    <button class="rund" id="hem" type="button" aria-label="Till startskärmen">✕</button>
+  </div>
+  <div class="spel">
+    <div class="kart-ruta">
+      <div class="karta" id="karta" aria-label="Kartan över Lillstaden">
+        <div class="rutor" id="rutor"></div>
+        <img class="kotten-figur" id="figur" src="kotten/vantar.svg" alt="" hidden>
+        <div class="kompass liten" aria-hidden="true"><span class="n">N</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="uppgift" id="uppgift">
+        <div class="fraga-rad">
+          <p class="fraga" id="fraga"></p>
+          <button class="rund liten" id="las" type="button" aria-label="Läs upp frågan">🗣️</button>
+        </div>
+        <div class="mal" id="mal" hidden><img id="mal-bild" alt="" width="72" height="72"><b id="mal-namn"></b></div>
+        <div class="kompass stor-kompass" id="kompass" hidden aria-label="Kompass: norr uppåt">
+          <span class="n">N</span><span class="s">S</span><span class="o">Ö</span><span class="v">V</span>
+        </div>
+        <div class="banken" id="banken" hidden aria-label="Husen som försvann"></div>
+        <button class="stor" id="gom" type="button" hidden>Göm husen</button>
+        <button class="stor" id="nasta" type="button" hidden>Nästa</button>
+      </div>
+      <div class="kotten-rad">
+        <p class="pratbubbla" id="bubbla" aria-live="polite"></p>
+        <img class="kotten" id="kotten" src="kotten/vantar.svg" alt="Kotten" width="96" height="96">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The end of a round -->
+<section class="skarm" id="slut" hidden>
+  <div class="topp"><span class="fyll"></span></div>
+  <div class="in mitt">
+    <img class="start-kotten" src="kotten/jublar.svg" alt="Kotten jublar" width="140" height="140">
+    <h2>Bra jobbat!</h2>
+    <p class="stjarnor" id="slut-stjarnor" aria-live="polite"></p>
+    <p class="ingress" id="slut-rad"></p>
+    <p class="kan-nu" id="kan-nu"></p>
+    <div class="tva">
+      <button class="andra" id="igen" type="button">Spela igen</button>
+      <button class="stor" id="vidare" type="button">Nästa nivå</button>
+    </div>
+    <button class="andra" id="tillbaka" type="button">Tillbaka</button>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>

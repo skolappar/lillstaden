@@ -1,27 +1,15 @@
 {
-  "name": "Lilla Staden — Kotten leker i staden",
-  "short_name": "Staden",
-  "description": "Lilla Staden: Kotten leker i staden. Spel för barn 4–7 år.",
+  "name": "Kottens karta",
+  "short_name": "Kartan",
+  "description": "Läs kartan över Lillstaden med Kotten. Förskoleklass–åk 3.",
   "lang": "sv",
-  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#fdf3e7",
-  "theme_color": "#fdf3e7",
+  "background_color": "#F3F0E6",
+  "theme_color": "#F3F0E6",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
