@@ -155,6 +155,10 @@ p { margin: 0; }
   .sak { width: 76px; height: 76px; }
   .niva-namn .lang { display: none; }
 }
+@media (max-width: 420px) {
+  .niva-namn { display: none; }
+  .prickar i { width: 14px; height: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
