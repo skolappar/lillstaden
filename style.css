@@ -97,7 +97,8 @@ p { margin: 0; }
 @keyframes puls { 50% { opacity: .55; } }
 
 .kotten-figur { position: absolute; width: 9%; height: auto; transform: translate(-50%, -62%); transition: left .16s linear, top .16s linear; pointer-events: none; z-index: 3; filter: drop-shadow(0 3px 3px rgba(0,0,0,.2)); }
-.kompass.liten { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: flex-start; justify-content: center; font-weight: 900; font-size: 14px; color: var(--acc); }
+/* on the right edge of the lower east-west road, so it covers no house and no path dot */
+.kompass.liten { position: absolute; right: 12px; top: calc(8px + (100% - 16px) * 4.9 / 7.1); transform: translate(50%, -50%); pointer-events: none; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: flex-start; justify-content: center; font-weight: 900; font-size: 14px; color: var(--acc); }
 .kompass.liten::before { content: '↑'; position: absolute; top: 13px; font-size: 18px; }
 
 .panel { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
@@ -143,8 +144,8 @@ p { margin: 0; }
   .karta { aspect-ratio: 12.6 / 9.2; }
   .hus { padding: 3px; }
   .hus .namn { display: none; }
-  .kompass.liten { width: 32px; height: 32px; font-size: 11px; right: 4px; bottom: 4px; }
-  .kompass.liten::before { top: 10px; font-size: 14px; }
+  .kompass.liten { width: 26px; height: 26px; font-size: 9px; right: 9px; top: calc(4px + (100% - 8px) * 6.3 / 9.2); }
+  .kompass.liten::before { top: 7px; font-size: 12px; }
   .kotten { width: 72px; height: 72px; }
   .kotten-rad { min-height: 72px; }
   .nivaer { grid-template-columns: 1fr; }
